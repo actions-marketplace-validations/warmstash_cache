@@ -1,0 +1,108 @@
+name: 'WarmStash Cache'
+description: 'High-speed remote GitHub Actions cache Action'
+author: 'WarmStash Team'
+
+inputs:
+  path:
+    description: 'A list of files, directories, and wildcard patterns to cache and restore (supports multiline or comma-separated). Optional when using cache, detect, or default auto-detection.'
+    required: false
+  key:
+    description: 'An explicit key for restoring and saving the cache. Optional when using cache, detect, or default auto-detection.'
+    required: false
+  cache:
+    description: 'List of framework cache presets to enable (multiline or comma-separated, e.g., rust, go, pnpm)'
+    required: false
+  detect:
+    description: "Set to 'true' to auto-detect all matching frameworks in the workspace, 'false' to disable, or a list of modes to enable only if detected. Defaults to 'true' when path, key, cache, and layers are omitted."
+    required: false
+  export-envs:
+    description: 'Export framework cache directory environment variables (GOCACHE, PNPM_STORE_DIR, UV_CACHE_DIR, etc.) for subsequent workflow steps'
+    required: false
+    default: 'true'
+  restore-keys:
+    description: 'An ordered multiline string of prefix-matched keys to query if exact key misses'
+    required: false
+  slot:
+    description: 'Rolling branch slot identifier for continuous cache lines (e.g., target-main)'
+    required: false
+  server-url:
+    description: 'WarmStash cache service base URL'
+    required: false
+    default: 'https://api.warmstash.com'
+  oidc-token:
+    description: 'GitHub Actions OIDC JWT token (automatically acquired if omitted and id-token: write is permitted)'
+    required: false
+  backend-mode:
+    description: 'Target cache mount driver (default: auto)'
+    required: false
+    default: 'auto'
+  fail-on-cache-miss:
+    description: 'Fail the action if no cache hit occurs for primary key'
+    required: false
+    default: 'false'
+  quarantine-on-failure:
+    description: 'Save dirty cache checkpoint on failure when job failure status is reported via WARMSTASH_JOB_STATUS or RUNNER_JOB_STATUS (with default post-if: success(), post runs on job success only)'
+    required: false
+    default: ''
+  readonly:
+    description: 'Restore/mount only, disable delta commit on workflow step completion'
+    required: false
+    default: 'false'
+  save-on-exact-hit:
+    description: 'Force committing cache deltas even on an exact key hit without a rolling slot'
+    required: false
+    default: 'false'
+  split-readonly-deps:
+    description: 'Automatically split immutable dependency caches (e.g. node_modules, .pnpm-store) into a read-only dependency layer separate from mutable build outputs'
+    required: false
+    default: 'false'
+  deps-key:
+    description: 'Optional explicit cache key for the immutable dependencies layer when split-readonly-deps is enabled'
+    required: false
+  normalize-git-mtimes:
+    description: 'Normalize Git source timestamps to prevent spurious CI rebuilds (clean-dirs, files, off)'
+    required: false
+    default: 'clean-dirs'
+  ram-cache-ratio:
+    description: 'Fraction of total system RAM allocated to WarmStash local memory cache (default 0.0625 = 1/16, e.g. 1 GiB on 16 GiB)'
+    required: false
+    default: '0.0625'
+  ram-cache-max-mb:
+    description: 'Optional hard cap in MiB for WarmStash local memory cache (overrides ram-cache-ratio when set)'
+    required: false
+  shared-daemon:
+    description: 'Reuse a single background warmstashd daemon and warm CAS cache across steps in the same job'
+    required: false
+    default: 'true'
+  layers:
+    description: 'Optional JSON array of independent cache layer configurations ({ name?, key?, restoreKeys?, paths?, cache?, detect?, readonly?, slot?, saveOnExactHit?, failOnCacheMiss?, exportEnvs? }) mounted concurrently via one shared daemon'
+    required: false
+  warmstashd-path:
+    description: 'Path to pre-installed warmstashd binary if not in standard locations'
+    required: false
+  warmstashd-version:
+    description: 'Version tag of warmstashd daemon to use or download (default: latest)'
+    required: false
+    default: 'latest'
+
+outputs:
+  cache-hit:
+    description: 'A boolean value (true/false) indicating an exact match was found for the primary key'
+  exact-match:
+    description: 'Indicates whether the restored cache key exactly matches the requested key'
+  restored-key:
+    description: 'The key that was actually restored (exact key or prefix match)'
+  cache-primary-key:
+    description: 'The primary cache key passed as input'
+  detected-modes:
+    description: 'Comma-separated list of active framework cache modes (from cache and detect)'
+  layers-result:
+    description: 'JSON array describing per-layer hit/mount outcomes when layers input is used'
+
+runs:
+  using: 'node20'
+  pre: 'dist/pre.js'
+  pre-if: 'always()'
+  main: 'dist/main.js'
+  post: 'dist/post.js'
+  post-if: 'success()'

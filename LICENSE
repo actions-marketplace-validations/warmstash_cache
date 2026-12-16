@@ -1,0 +1,31 @@
+Proprietary License — WarmStash Cache Action
+
+Copyright (c) 2026 WarmStash. All rights reserved.
+
+This software, including all source files, compiled distributions, and
+documentation, is proprietary and confidential intellectual property of
+WarmStash.
+
+Limited Permission to Execute:
+You are granted a limited, non-exclusive, non-transferable, revocable
+right solely to execute the unmodified WarmStash Cache Action ("Software")
+as published by WarmStash within automated workflows to connect to authorized
+WarmStash services.
+
+Restrictions:
+Except as expressly permitted above, you may NOT, directly or indirectly:
+1. Copy, reproduce, distribute, sublicense, publish, sell, rent, lease, or
+   otherwise make the Software available to any third party;
+2. Modify, adapt, translate, or create derivative works based on the
+   Software;
+3. Reverse engineer, decompile, disassemble, or otherwise attempt to derive
+   underlying source code, algorithms, or protocols from the Software or its
+   companion daemon binaries;
+4. Remove or alter any proprietary notices or labels in the Software.
+
+Disclaimer of Warranty:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+WARMSTASH BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM
+THE USE OF THE SOFTWARE.
