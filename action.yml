@@ -1,6 +1,9 @@
 name: 'WarmStash Cache'
-description: 'High-speed remote GitHub Actions cache Action'
+description: 'Fast copy-on-write GitHub Actions cache for Rust, pnpm, Go, Python & monorepos. No 10 GB limit, zero secrets.'
 author: 'WarmStash Team'
+branding:
+  icon: 'layers'
+  color: 'red'
 
 inputs:
   path:
@@ -84,6 +87,10 @@ inputs:
     description: 'Version tag of warmstashd daemon to use or download (default: latest)'
     required: false
     default: 'latest'
+  write-summary:
+    description: 'Append a compact WarmStash cache timetable card to $GITHUB_STEP_SUMMARY (default: true)'
+    required: false
+    default: 'true'
 
 outputs:
   cache-hit:
