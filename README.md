@@ -67,7 +67,20 @@ On every run, `warmstash/cache@v1` appends a compact Zürich Timetable card to `
 | `readonly` | `false` | Restore/mount only without committing deltas |
 | `fail-on-cache-miss` | `false` | Fail the step on primary key miss |
 | `split-readonly-deps` | `false` | Split immutable dependencies into a read-only layer |
+| `encryption-key` | `""` | Optional client-side E2EE key (or `WARMSTASH_ENCRYPTION_KEY`); comma-separated for rotation |
 | `write-summary` | `true` | Append compact cache timetable card to `$GITHUB_STEP_SUMMARY` |
+
+## End-to-End Encryption (Opt-In)
+
+Generate a 32-byte key (`openssl rand -hex 32`), store it as a repository secret (`WARMSTASH_ENCRYPTION_KEY`), and pass it via `encryption-key`:
+
+```yaml
+- uses: warmstash/cache@v1
+  with:
+    encryption-key: ${{ secrets.WARMSTASH_ENCRYPTION_KEY }}
+```
+
+All cache payloads, manifests, access traces, seek tables, and pack frames are compressed and AES-256-GCM encrypted on the runner before upload. To rotate keys without dropping caches, pass `new_key,old_key` (new writes use `new_key`; both decrypt).
 
 ## Key Outputs
 
