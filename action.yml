@@ -36,7 +36,7 @@ inputs:
     description: 'GitHub Actions OIDC JWT token (automatically acquired if omitted and id-token: write is permitted)'
     required: false
   encryption-key:
-    description: 'Optional client-side end-to-end encryption key (64-hex, 32-byte base64, or passphrase; comma-separated keys for zero-downtime key rotation). Falls back to WARMSTASH_ENCRYPTION_KEY.'
+    description: 'Optional client-side end-to-end encryption key (64-hex or 32-byte base64, e.g. openssl rand -hex 32; comma-separated keys for zero-downtime key rotation). Falls back to WARMSTASH_ENCRYPTION_KEY.'
     required: false
   backend-mode:
     description: 'Target cache mount driver (default: auto)'
