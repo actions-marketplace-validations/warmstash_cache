@@ -110,7 +110,7 @@ outputs:
     description: 'JSON array describing per-layer hit/mount outcomes when layers input is used'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   pre: 'dist/pre.js'
   pre-if: 'always()'
   main: 'dist/main.js'
